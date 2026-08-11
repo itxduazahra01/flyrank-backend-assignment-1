@@ -4,12 +4,48 @@ const app = express();
 
 const PORT = 3000;
 
+let tasks = [
+  {
+    id: 1,
+    title: "Learn Node.js",
+    done: false,
+  },
+  {
+    id: 2,
+    title: "Build CRUD API",
+    done: false,
+  },
+  {
+    id: 3,
+    title: "Test API with Postman",
+    done: false,
+  },
+];
+
 app.get("/", (req, res) => {
   res.send("Hello, Task API!");
 });
 
 app.get("/health", (req, res) => {
   res.status(200).json({ status: "ok" });
+});
+
+app.get("/tasks", (req, res) => {
+  res.json(tasks);
+});
+
+app.get("/tasks/:id", (req, res) => {
+  const id = Number(req.params.id);
+
+  const task = tasks.find((task) => task.id === id);
+
+  if (!task) {
+    return res.status(404).json({
+      error: "Task not found",
+    });
+  }
+
+  res.json(task);
 });
 
 app.listen(PORT, () => {
